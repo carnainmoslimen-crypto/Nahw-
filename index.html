@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>Nahw Academy</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--green:#123d32;--accent:#15966c;--cream:#f6f4ec;--ink:#17251f;--muted:#64736b;--card:#fff;--line:#dfe7e1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:27px;font-weight:800;letter-spacing:.5px}.sub{color:#d7e8df;font-size:12px;letter-spacing:1.5px}
+header p{margin:14px 0 0;color:#e5eee8;font-size:14px}
+nav{display:flex;gap:8px;padding:14px 14px 4px;position:sticky;top:0;background:var(--cream);z-index:2}
+nav button{flex:1;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 4px;font-weight:650;color:var(--green)}
+nav button.active{background:var(--green);color:white}
+main{padding:12px 14px 35px;max-width:720px;margin:auto}
+h2{font-size:19px;margin:12px 0}.muted{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #173c2b08}
+.hero{background:#e3eee7;border:0}.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;font-size:25px;line-height:1.9;color:var(--green)}
+.arabic.center{text-align:center}.tag{display:inline-block;background:#e4f3eb;color:#176344;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+button{cursor:pointer} .action{background:var(--accent);border:0;color:white;border-radius:11px;padding:12px 15px;font-weight:700}
+.secondary{background:white;color:var(--green);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-weight:650}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;background:white;border:1px solid var(--line);padding:13px;border-radius:12px;margin:7px 0;color:var(--ink)}
+.lesson small{display:block;color:var(--muted);margin-top:3px}
+.example{background:#f2f6f2;padding:13px;border-radius:12px;margin:10px 0}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;color:var(--ink)}
+.option.selected{border:2px solid var(--accent);background:#eff8f2}
+.feedback{padding:12px;border-radius:11px;background:#edf5ef;margin-top:12px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">نَحْو · Nahw Academy</div>
+ <div class="sub">ARABIC GRAMMAR, CLEARLY EXPLAINED</div>
+ <p>Intermediate to Advanced · English explanations with Arabic terminology</p>
+</header>
+<nav>
+ <button class="active" data-tab="home">Home</button>
+ <button data-tab="lessons">Lessons</button>
+ <button data-tab="quiz">Quiz</button>
+</nav>
+<main>
+<section id="home">
+ <div class="card hero">
+  <span class="tag">Your learning space</span>
+  <h2>أَهْلًا بِكَ فِي أَكَادِيمِيَّةِ النَّحْوِ</h2>
+  <p>Study grammatical rules, understand their function, and practise إعراب step by step.</p>
+  <button class="action" onclick="showTab('lessons')">Continue learning →</button>
+ </div>
+ <h2>Curriculum</h2>
+ <div class="card"><b>01 · المرفوعات</b><p class="muted">Nominative constructions: المبتدأ، الخبر، الفاعل، نائب الفاعل</p></div>
+ <div class="card"><b>02 · المنصوبات</b><p class="muted">Accusative constructions: المفعول به، الحال، التمييز، المفاعيل</p></div>
+ <div class="card"><b>03 · المجرورات</b><p class="muted">Genitive constructions: حروف الجر، الإضافة</p></div>
+ <div class="card"><b>04 · النواسخ</b><p class="muted">كان وأخواتها، إن وأخواتها، ظن وأخواتها</p></div>
+ <div class="card"><b>05 · التوابع والأساليب</b><p class="muted">النعت، العطف، التوكيد، البدل، الاستثناء، الشرط</p></div>
+ <div class="card"><b>06 · مسائل متقدمة</b><p class="muted">الممنوع من الصرف، الاشتغال، التنازع، الحذف والتقدير</p></div>
+</section>
+<section id="lessons" hidden>
+ <h2>الدروس · Lessons</h2>
+ <p class="muted">Choose a lesson. Read the rule, example, and grammatical analysis.</p>
+ <div id="lesson-list"></div>
+ <article id="lesson-detail" class="card" hidden></article>
+</section>
+<section id="quiz" hidden>
+ <h2>اختبر فهمك · Knowledge check</h2>
+ <div class="card">
+  <span class="tag" id="q-count">Question 1</span>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div id="feedback" class="feedback" hidden></div>
+  <div class="row" style="margin-top:12px">
+   <button class="secondary" id="retry">Try again</button>
+   <button class="action" id="next">Next question</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>نَحْو · Nahw Academy · Learning Arabic grammar with understanding</footer>
+<script>
+const lessons=[
+{ar:"المبتدأ والخبر",en:"Subject and Predicate",rule:"المبتدأ اسم مرفوع يقع غالبًا في أول الجملة الاسمية، والخبر ما يتمّم معنى المبتدأ.",ex:"الْعِلْمُ نَافِعٌ",meaning:"Knowledge is beneficial.",parts:[["الْعِلْمُ","مبتدأ مرفوع وعلامة رفعه الضمة","Mubtada (subject), nominative with ḍamma."],["نَافِعٌ","خبر مرفوع وعلامة رفعه الضمة","Khabar (predicate), nominative with ḍamma."]]},
+{ar:"كان وأخواتها",en:"Kāna and its sisters",rule:"كان وأخواتها ترفع الاسم وتنصب الخبر.",ex:"كَانَ الطَّالِبُ مُجْتَهِدًا",meaning:"The student was hardworking.",parts:[["كَانَ","فعل ماض ناقص","Defective past verb."],["الطَّالِبُ","اسم كان مرفوع","Kāna's subject, nominative."],["مُجْتَهِدًا","خبر كان منصوب","Kāna's predicate, accusative."]]},
+{ar:"إن وأخواتها",en:"Inna and its sisters",rule:"إن وأخواتها تنصب الاسم وترفع الخبر.",ex:"إِنَّ الْعِلْمَ نَافِعٌ",meaning:"Indeed, knowledge is beneficial.",parts:[["إِنَّ","حرف توكيد ونصب","Particle of emphasis and accusative governance."],["الْعِلْمَ","اسم إن منصوب","Inna's subject, accusative."],["نَافِعٌ","خبر إن مرفوع","Inna's predicate, nominative."]]},
+{ar:"الفاعل ونائب الفاعل",en:"Doer and passive subject",rule:"الفاعل اسم مرفوع يدل على من قام بالفعل، ونائب الفاعل يحل محل الفاعل في المبني للمجهول.",ex:"كَتَبَ الطَّالِبُ الدَّرْسَ · كُتِبَ الدَّرْسُ",meaning:"The student wrote the lesson · The lesson was written.",parts:[["الطَّالِبُ","فاعل مرفوع","Doer, nominative."],["الدَّرْسَ","مفعول به منصوب في الأولى","Direct object, accusative in the first sentence."],["الدَّرْسُ","نائب فاعل مرفوع في الثانية","Passive subject, nominative in the second sentence."]]},
+{ar:"الحال والتمييز",en:"Ḥāl and Tamyīz",rule:"الحال يبين هيئة صاحبه، والتمييز يزيل إبهام ما قبله، وكلاهما يأتي منصوبًا في الأصل.",ex:"جَاءَ الطَّالِبُ مُسْرِعًا · اِشْتَرَيْتُ عِشْرِينَ كِتَابًا",meaning:"The student came hurriedly · I bought twenty books.",parts:[["مُسْرِعًا","حال منصوب","Ḥāl: describes the student's state."],["كِتَابًا","تمييز منصوب","Tamyīz: clarifies the number."]]},
+{ar:"الممنوع من الصرف",en:"Diptotes",rule:"الممنوع من الصرف لا يُنوَّن، ويُجر بالفتحة نيابة عن الكسرة إذا لم يُضف ولم تدخل عليه أل.",ex:"مَرَرْتُ بِأَحْمَدَ",meaning:"I passed by Ahmad.",parts:[["بِ","حرف جر","Preposition."],["أَحْمَدَ","اسم مجرور بالفتحة لأنه ممنوع من الصرف","Genitive with fatḥa because it is a diptote."]]}
+];
+const questions=[
+{q:"What is the grammatical status of الْعِلْمَ in إِنَّ الْعِلْمَ نَافِعٌ؟",o:["مبتدأ مرفوع","اسم إن منصوب","خبر إن مرفوع"],a:1,e:"الْعِلْمَ is اسم إن. إنَّ governs the accusative case (النصب), marked here by fatḥa."},
+{q:"Identify the نائب الفاعل in كُتِبَ الدَّرْسُ.",o:["كَتَبَ","الدَّرْسُ","There is no نائب فاعل"],a:1,e:"الدَّرْسُ is نائب فاعل مرفوع because the verb is passive."},
+{q:"What is the case of أَحْمَدَ in مَرَرْتُ بِأَحْمَدَ؟",o:["مرفوع","منصوب","مجرور بالفتحة"],a:2,e:"أحمد is ممنوع من الصرف and takes fatḥa instead of kasra in this genitive context."},
+{q:"What is the function of مُسْرِعًا in جَاءَ الطَّالِبُ مُسْرِعًا؟",o:["حال منصوب","مفعول به","تمييز منصوب"],a:0,e:"مُسْرِعًا describes the state of the student when he came, so it is حال منصوب."}
+];
+function showTab(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+const list=document.getElementById("lesson-list"),detail=document.getElementById("lesson-detail");
+lessons.forEach((l,i)=>{const b=document.createElement("button");b.className="lesson";b.innerHTML=`<span><b>${l.ar}</b><small>${l.en}</small></span><span>›</span>`;b.onclick=()=>openLesson(i);list.appendChild(b)});
+function openLesson(i){const l=lessons[i];detail.hidden=false;detail.innerHTML=`<span class="tag">Lesson ${String(i+1).padStart(2,"0")}</span><h2 class="arabic">${l.ar}</h2><p class="muted">${l.en}</p><h3>القاعدة النحوية · Grammar rule</h3><p class="arabic">${l.rule}</p><p>${l.rule}</p><h3>مثال · Example</h3><div class="example"><div class="arabic center">${l.ex}</div><p>${l.meaning}</p></div><h3>الإعراب · Grammatical analysis</h3>${l.parts.map(p=>`<div class="example"><b class="arabic">${p[0]}</b><p class="arabic">${p[1]}</p><p class="muted">${p[2]}</p></div>`).join("")}`;detail.scrollIntoView({behavior:"smooth",block:"start"})}
+let qi=0,selected=null,answered=false;
+function renderQ(){const q=questions[qi];document.getElementById("q-count").textContent=`Question ${qi+1} of ${questions.length}`;document.getElementById("question").textContent=q.q;document.getElementById("options").innerHTML="";selected=null;answered=false;document.getElementById("feedback").hidden=true;q.o.forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.textContent=o;b.onclick=()=>{if(answered)return;selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};document.getElementById("options").appendChild(b)})}
+document.getElementById("next").onclick=()=>{if(!answered){if(selected===null){document.getElementById("feedback").hidden=false;document.getElementById("feedback").textContent="Choose an answer first.";return}answered=true;const q=questions[qi],f=document.getElementById("feedback");f.hidden=false;f.textContent=(selected===q.a?"Correct! ":"Not quite. ")+q.e;return}qi=(qi+1)%questions.length;renderQ()};
+document.getElementById("retry").onclick=renderQ;renderQ();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
